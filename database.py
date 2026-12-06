@@ -133,3 +133,20 @@ def reject_request(db_file, number):
 def all_facilities(db_file):
     """Return every facility, for main.py."""
     return query_all(db_file, "SELECT * FROM facilities ORDER BY facility_id")
+
+def status_report(db_file):
+    """Return how many facilities have each status."""
+    sql = (
+        "SELECT status, COUNT(*) AS facilities "
+        "FROM facilities GROUP BY status ORDER BY status"
+    )
+    return query_all(db_file, sql)
+
+
+def update_facility_status(db_file, facility_id, status):
+    """Set the status of one facility."""
+    change(
+        db_file,
+        "UPDATE facilities SET status = ? WHERE facility_id = ?",
+        (status, facility_id),
+    )

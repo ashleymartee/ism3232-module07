@@ -62,3 +62,32 @@ def test_deadlines_between_two_dates(tmp_path):
     db_file = make_db(tmp_path)
     due = database.facilities_due_between(db_file, "2026-12-01", "2026-12-31")
     assert [f["facility_id"] for f in due] == ["FAC001", "FAC002"]
+
+def test_status_report_counts_facilities(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.status_report(db_file)
+    assert report == [
+        {"status": "Active", "facilities": 3},
+    ]
+
+
+def test_update_facility_status(tmp_path):
+    db_file = make_db(tmp_path)
+    database.update_facility_status(db_file, "FAC001", "Watch")
+    rows = database.query_all(
+        db_file,
+        "SELECT status FROM facilities WHERE facility_id = ?",
+        ("FAC001",),
+    )
+    assert rows[0]["status"] == "Watch"
+
+
+def test_update_facility_status_leaves_others_alone(tmp_path):
+    db_file = make_db(tmp_path)
+    database.update_facility_status(db_file, "FAC001", "Watch")
+    rows = database.query_all(
+        db_file,
+        "SELECT status FROM facilities WHERE facility_id = ?",
+        ("FAC002",),
+    )
+    assert rows[0]["status"] == "Active"
