@@ -157,3 +157,44 @@ def facility_ids(db_file):
     """Return every facility ID, for the dropdown."""
     rows = query_all(db_file, "SELECT facility_id FROM facilities ORDER BY facility_id")
     return [row["facility_id"] for row in rows]
+
+def reset_database(db_file):
+    """Delete all four tables, then build them again from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS covenant_tests")
+    conn.execute("DROP TABLE IF EXISTS facilities")
+    conn.execute("DROP TABLE IF EXISTS borrowers")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
+
+def portfolio_rows(db_file):
+    """Return every facility with its borrower's name and industry."""
+    sql = (
+        "SELECT f.facility_id, b.borrower_name, b.industry, f.facility_type, "
+        "f.commitment_amount, f.outstanding_balance, f.maturity_date, "
+        "f.next_reporting_date, f.status "
+        "FROM facilities f JOIN borrowers b ON b.borrower_id = f.borrower_id "
+        "ORDER BY f.facility_id"
+    )
+    return query_all(db_file, sql)
+
+
+def covenant_rows(db_file):
+    """Return every covenant test, ordered by facility."""
+    sql = (
+        "SELECT test_id, facility_id, covenant_name, actual_value, "
+        "threshold_value, result_status, test_date "
+        "FROM covenant_tests ORDER BY facility_id, test_date"
+    )
+    return query_all(db_file, sql)
+
+
+def all_requests(db_file):
+    """Return every change request, newest first."""
+    sql = (
+        "SELECT number, facility_id, new_value, status "
+        "FROM change_requests ORDER BY number DESC"
+    )
+    return query_all(db_file, sql)
