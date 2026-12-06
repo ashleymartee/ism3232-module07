@@ -134,6 +134,7 @@ def all_facilities(db_file):
     """Return every facility, for main.py."""
     return query_all(db_file, "SELECT * FROM facilities ORDER BY facility_id")
 
+
 def status_report(db_file):
     """Return how many facilities have each status."""
     sql = (
@@ -150,3 +151,9 @@ def update_facility_status(db_file, facility_id, status):
         "UPDATE facilities SET status = ? WHERE facility_id = ?",
         (status, facility_id),
     )
+
+
+def facility_ids(db_file):
+    """Return every facility ID, for the dropdown."""
+    rows = query_all(db_file, "SELECT facility_id FROM facilities ORDER BY facility_id")
+    return [row["facility_id"] for row in rows]
