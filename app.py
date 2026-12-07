@@ -16,6 +16,7 @@ from database import (
     all_facilities,
     all_requests,
     approve_request,
+    covenant_rows as all_covenant_rows,
     create_tables,
     facility_ids,
     find_request,
@@ -25,9 +26,6 @@ from database import (
     update_facility_status,
     waiting_requests,
 )
-from database import (
-    covenant_rows as all_covenant_rows,
-)
 from fallback_model import FallbackModel
 from keyword_model import KeywordModel
 from legal import CONTACT_EMAIL, show_legal
@@ -35,31 +33,31 @@ from ollama_model import OllamaModel
 from settings import DB_FILE, INSTRUCTIONS, MODEL_NAME, STAFF_CODE
 from style import (
     activate_cursor,
+    audit_html,
+    chip_html,
+    gauge_html,
+    label_html,
+    section_head,
+    util_html,
     apply_dash_style,
     apply_home_style,
-    audit_html,
     centerpiece_html,
-    chip_html,
     dash_footer,
     data_html,
     finale_html,
-    gauge_html,
     handoff_note,
     hero_copy_html,
     hero_link_html,
     home_footer,
     how_html,
-    label_html,
     nav_html,
     page_head,
     problem_html,
     risk_row,
-    section_head,
     sidebar_brand,
     staff_html,
     stat_band,
     tool_note,
-    util_html,
 )
 from tools import ReadeTools
 
@@ -1416,6 +1414,36 @@ def tool_meta(calls, handoff):
             f"{nice_name(call.get('tool_name'))} for {describe_args(call.get('arguments', {}))} returned: {shown}"
         )
     acted = any(c.get("tool_name") == "request_reporting_date_update" for c in calls)
+    failed_words = (
+        "not found",
+        "no facility",
+        "unknown",
+        "error",
+        "cannot",
+        "unable",
+        "invalid",
+        "refus",
+        "not allowed",
+        "no record",
+    )
+    failed = [
+        c
+        for c in calls
+        if not c.get("arguments")
+        or not str(c.get("content", "")).strip()
+        or any(word in str(c.get("content", "")).lower() for word in failed_words)
+    ]
+    if failed and len(failed) == len(calls):
+        return {
+            "label": "Needs human review",
+            "kind": "The lookup did not return a record",
+            "records": records,
+            "metrics": ["None. No usable record came back."],
+            "formula": ["None"],
+            "assumptions": [
+                "The tool found nothing usable, so the reply is the model's own wording. Check it before relying on it."
+            ],
+        }
     return {
         "label": "Needs human review" if acted else "From database",
         "kind": "A request was filed and waits for staff"
