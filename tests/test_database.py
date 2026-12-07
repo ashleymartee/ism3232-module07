@@ -93,6 +93,7 @@ def test_update_facility_status_leaves_others_alone(tmp_path):
     )
     assert rows[0]["status"] == "Active"
 
+
 def test_portfolio_rows_join_borrowers(tmp_path):
     db_file = make_db(tmp_path)
     rows = database.portfolio_rows(db_file)

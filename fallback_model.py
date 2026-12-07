@@ -1,5 +1,5 @@
 # fallback_model.py
-# Author: [Your Name]
+# Author: [Ashley Marte]
 
 
 class FallbackModel:

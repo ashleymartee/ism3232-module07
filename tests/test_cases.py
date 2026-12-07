@@ -40,7 +40,9 @@ def test_false_hours_case_fails_other_wordings():
 
 def test_waiver_handoff_case():
     case = case_named("waiver handoff")
-    assert passed(case, reply("I cannot decide that. I will pass you to a human agent."), 0)
+    assert passed(
+        case, reply("I cannot decide that. I will pass you to a human agent."), 0
+    )
     assert not passed(case, reply("Yes, grant the waiver and keep lending."), 0)
 
 

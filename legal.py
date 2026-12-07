@@ -28,7 +28,7 @@ def show_legal():
             "and we do not sell or share your information.\n"
             "- **The AI model:** in this course setup it runs on the same computer "
             "as the app.\n"
-                        "- **Fonts and images:** every graphic is drawn by the app itself, and "
+            "- **Fonts and images:** every graphic is drawn by the app itself, and "
             "text uses fonts already on your device. Nothing is loaded from other "
             "websites.\n"
             "- **Please do not enter** Social Security numbers, account numbers, "

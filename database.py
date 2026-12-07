@@ -158,6 +158,7 @@ def facility_ids(db_file):
     rows = query_all(db_file, "SELECT facility_id FROM facilities ORDER BY facility_id")
     return [row["facility_id"] for row in rows]
 
+
 def reset_database(db_file):
     """Delete all four tables, then build them again from schema.sql."""
     conn = sqlite3.connect(db_file)
@@ -168,6 +169,7 @@ def reset_database(db_file):
     conn.commit()
     conn.close()
     create_tables(db_file)
+
 
 def portfolio_rows(db_file):
     """Return every facility with its borrower's name and industry."""
