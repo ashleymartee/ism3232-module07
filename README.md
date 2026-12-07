@@ -86,4 +86,4 @@ total               22/24
 ## AI use
 
 - **Ollama with `granite4.1:3b`:** the model Reade uses at run time.
-- **Claude (Anthropic):** I used it as a coding and writing assistant for the app's styling and layout, the analysis layer in `app.py`, drafts of this README, and debugging help. I ran the tests, the evaluation and the safety tries myself and reviewed the changes before using them.
+- **Claude (Anthropic):** I used it as a coding and writing assistant for the app's styling and layout, the analysis layer in `app.py`, and debugging help. I ran the tests, the evaluation and the safety tries myself and reviewed the changes before using them.
